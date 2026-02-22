@@ -1,0 +1,51 @@
+# Server Configuration
+server:
+    port: 8080
+
+spring:
+    # application name
+    application:
+        name: JwtAuth
+
+    # MySQL DataSource Configuration
+    datasource:
+        url: ${DB_URL}
+        username: ${DB_USERNAME}
+        password: ${DB_PASSWORD}
+        driver-class-name: com.mysql.cj.jdbc.Driver
+
+        # HikariCP Connection Pool
+        hikari:
+            maximum-pool-size: 10
+            minimum-idle: 5
+            connection-timeout: 20000
+            idle-timeout: 300000
+            max-lifetime: 1200000
+
+    # Hibernate/JPA Configuration
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: false
+        properties:
+            hibernate:
+                format_sql: true
+        database: mysql
+        database-platform: org.hibernate.dialect.MySQLDialect
+
+# JWT Configuration
+# Generate a secret key using: openssl rand -base64 256
+jwt:
+    secret: ${JWT_SECRET_KEY}
+    access_expiration: 120000 # 2m
+    refresh_expiration: 300000 #5m
+
+# Logging
+logging:
+    level:
+        org:
+            springframework:
+                security: DEBUG
+        com:
+            example:
+                auth: DEBUG
